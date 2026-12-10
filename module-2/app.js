@@ -829,7 +829,7 @@ function generateCertificate() {
     }
   };
 
-  templateImg.src = 'certificate-template.png';
+  templateImg.src = 'certificate-template.png?v=2';
 }
 
 // Attach globally for inline HTML onclick handlers

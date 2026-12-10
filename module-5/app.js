@@ -523,7 +523,7 @@ function generateCertificate() {
     }
   };
 
-  templateImg.src = 'certificate-template.png';
+  templateImg.src = 'certificate-template.png?v=2';
 }
 window.generateCertificate = generateCertificate;
 
