@@ -590,11 +590,11 @@ function generateCertificate() {
     ctx.fillStyle = navyColor;
     let nameFontSize = 42;
     ctx.font = `italic bold ${nameFontSize}px Georgia, "Times New Roman", serif`;
-    while (ctx.measureText(name).width > 600 && nameFontSize > 22) {
+    while (ctx.measureText(studentName).width > 600 && nameFontSize > 22) {
       nameFontSize -= 2;
       ctx.font = `italic bold ${nameFontSize}px Georgia, "Times New Roman", serif`;
     }
-    ctx.fillText(name, centerX, 372);
+    ctx.fillText(studentName, centerX, 372);
 
     // 2. Module Title (bold serif)
     ctx.fillStyle = navyColor;
