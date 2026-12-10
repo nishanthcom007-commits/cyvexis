@@ -756,51 +756,51 @@ function generateCertificate() {
   templateImg.crossOrigin = 'anonymous';
 
   templateImg.onload = function() {
-    canvas.width = 2048;
-    canvas.height = 1142;
+    canvas.width = 1024;
+    canvas.height = 768;
 
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    ctx.drawImage(templateImg, 0, 0, 2048, 1142);
+    ctx.drawImage(templateImg, 0, 0, 1024, 768);
 
-    const centerX = 1024;
+    const centerX = 512;
     const navyColor = '#0c1b33';
     const descColor = '#1e293b';
 
-    // 1. Recipient Full Name (bold serif in deep navy)
+    // 1. Recipient Full Name (bold italic serif in deep navy)
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillStyle = navyColor;
-    let nameFontSize = 50;
-    ctx.font = `bold ${nameFontSize}px Georgia, "Times New Roman", serif`;
-    while (ctx.measureText(studentName.toUpperCase()).width > 1200 && nameFontSize > 28) {
+    let nameFontSize = 42;
+    ctx.font = `italic bold ${nameFontSize}px Georgia, "Times New Roman", serif`;
+    while (ctx.measureText(name).width > 600 && nameFontSize > 22) {
       nameFontSize -= 2;
-      ctx.font = `bold ${nameFontSize}px Georgia, "Times New Roman", serif`;
+      ctx.font = `italic bold ${nameFontSize}px Georgia, "Times New Roman", serif`;
     }
-    ctx.fillText(studentName.toUpperCase(), centerX, 542);
+    ctx.fillText(name, centerX, 372);
 
     // 2. Module Title (bold serif)
     ctx.fillStyle = navyColor;
-    ctx.font = 'bold 34px Georgia, "Times New Roman", serif';
-    ctx.fillText(MODULE2_CONFIG.title, centerX, 684);
+    ctx.font = 'bold 23px Georgia, "Times New Roman", serif';
+    ctx.fillText(MODULE2_CONFIG.title, centerX, 478);
 
-    // 3. Module Description (italic serif)
+    // 3. Module Description
     ctx.fillStyle = descColor;
-    ctx.font = 'italic 26px Georgia, "Times New Roman", serif';
-    ctx.fillText(MODULE2_CONFIG.descLine1, centerX, 752);
+    ctx.font = '15px Georgia, "Times New Roman", serif';
+    ctx.fillText(MODULE2_CONFIG.descLine1, centerX, 514);
     if (MODULE2_CONFIG.descLine2) {
-      ctx.fillText(MODULE2_CONFIG.descLine2, centerX, 788);
+      ctx.fillText(MODULE2_CONFIG.descLine2, centerX, 538);
     }
 
     // 4. Date & ID
     const today = new Date();
-    const formattedDate = `Date: ${today.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}`;
+    const formattedDate = today.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
     const randomSuffix = Math.floor(1000 + Math.random() * 9000);
-    const certId = `ID: CYV-${today.getFullYear()}-${MODULE2_CONFIG.code}-${randomSuffix}`;
+    const certId = `CYV-${today.getFullYear()}-${MODULE2_CONFIG.code}-${randomSuffix}`;
 
-    ctx.font = '500 25px "Courier New", Consolas, monospace';
-    ctx.fillStyle = '#334155';
-    ctx.fillText(formattedDate, 760, 960);
-    ctx.fillText(certId, 1220, 960);
+    ctx.font = '600 15px "Plus Jakarta Sans", Arial, sans-serif';
+    ctx.fillStyle = '#1e293b';
+    ctx.fillText(formattedDate, 305, 646);
+    ctx.fillText(certId, 715, 646);
 
     setTimeout(() => {
       const cleanName = studentName.replace(/[^a-zA-Z0-9_-]/g, '_');
